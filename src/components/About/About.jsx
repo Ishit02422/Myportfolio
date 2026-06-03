@@ -16,14 +16,12 @@ const About = () => {
         <div className="about-content">
           <h2 className="section-title reveal-right">About Me</h2>
           <p className="reveal">
-            Hello! I'm <strong>Ishita Patel</strong>, a computer science student with a deep interest in software engineering
+            Hello! I'm <strong>Ishita Patel</strong>, an M.Sc. IT student with a deep interest in software engineering
             and modern web technologies. I enjoy turning complex problems into simple, beautiful,
             and intuitive designs.
           </p>
           <p className="reveal" style={{ transitionDelay: '0.1s' }}>
-            Currently, I'm focusing on Full-Stack development and AI/ML. I have worked on
-            platforms ranging from CMS to AI-driven screening tools, always aiming for
-            high-quality code and user-centric solutions.
+            Currently, I'm focusing on Full-Stack development and AI/ML.
           </p>
 
           <div className="about-stats reveal" style={{ transitionDelay: '0.2s' }}>
@@ -36,8 +34,8 @@ const About = () => {
               <p>GitHub Repos</p>
             </div>
             <div className="stat-card">
-              <h3>CS</h3>
-              <p>Undergrad</p>
+              <h3>M.Sc. IT</h3>
+              <p>Postgrad</p>
             </div>
           </div>
         </div>

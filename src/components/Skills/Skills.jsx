@@ -5,17 +5,17 @@ const Skills = () => {
   const skills = [
     {
       category: 'Frontend',
-      items: ['React', 'Next.js', 'JavaScript', 'CSS3/Sass', 'Tailwind'],
+      items: ['React', 'Next.js', 'JavaScript'],
       image: 'https://images.pexels.com/photos/1779487/pexels-photo-1779487.jpeg?auto=compress&cs=tinysrgb&w=600'
     },
     {
       category: 'Backend',
-      items: ['Node.js', 'Express', 'MongoDB', 'PostgreSQL', 'Firebase'],
+      items: ['Node.js', 'Express', 'MongoDB', 'Firebase'],
       image: 'https://images.pexels.com/photos/1181263/pexels-photo-1181263.jpeg?auto=compress&cs=tinysrgb&w=600'
     },
     {
       category: 'Tools',
-      items: ['Git', 'Docker', 'Vite', 'Figma', 'Postman'],
+      items: ['Git', 'Vite', 'Postman'],
       image: 'https://images.pexels.com/photos/3861964/pexels-photo-3861964.jpeg?auto=compress&cs=tinysrgb&w=600'
     }
   ];

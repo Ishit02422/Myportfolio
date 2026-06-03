@@ -1,14 +1,23 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import './Projects.css';
+import summarizerImg from '../../assets/summarizer.png';
 
 const staticProjects = [
+    {
+        title: 'AI Multimodal Summarizer & Quiz Generator',
+        description: 'An advanced AI platform that summarizes text, video, and audio content and automatically generates interactive quizzes.',
+        fullDescription: 'Developed a comprehensive multimodal AI platform that processes diverse content formats including text documents, audio recordings, and YouTube videos. Using Gemini LLM pipelines, it extracts key insights, generates structured summaries, and automatically creates interactive quiz questions to assess and reinforce comprehension.',
+        tech: ['React', 'Node.js', 'Express', 'Python', 'Gemini API', 'Whisper API', 'MongoDB'],
+        image: summarizerImg,
+        link: 'https://github.com/Ishit02422/SmartNoter-AI-based-Text-audio-video-summarazation-with-automated-quiz-genration'
+    },
     {
         title: 'AI Based Resume Screening System',
         description: 'Built a full-stack system using AI/ML to parse and rank candidate resumes.',
         fullDescription: 'A comprehensive AI-powered system that automates the resume screening process. It uses Natural Language Processing (NLP) to extract key skills and rank candidates against job descriptions in real-time.',
         tech: ['React', 'Python', 'AI/ML', 'Node.js', 'MongoDB'],
         image: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=1000&q=80',
-        link: 'https://github.com/Ishit02422'
+        link: 'https://github.com/Ishit02422/AI-Based-resume-screening-system'
     },
     {
         title: 'Ambulance Service Management System',
@@ -16,15 +25,7 @@ const staticProjects = [
         fullDescription: 'Developed a real-time platform that allows users to request ambulances and track locations. Includes driver/admin dashboards, live status updates, and emergency contact integration.',
         tech: ['JavaScript', 'React', 'Express', 'MongoDB', 'Google Maps API'],
         image: 'https://images.pexels.com/photos/7585025/pexels-photo-7585025.jpeg?auto=compress&cs=tinysrgb&w=800',
-        link: 'https://github.com/Ishit02422'
-    },
-    {
-        title: 'Campus Recruitment System',
-        description: 'An enterprise-grade system built with ASP.NET Core MVC for streamlined hiring.',
-        fullDescription: 'Designed an end-to-end portal for colleges and companies to manage recruitment. Features role-based access, student registrations, job postings, and automated interview scheduling.',
-        tech: ['ASP.NET Core', 'MVC', 'SQL Server', 'C#', 'Bootstrap'],
-        image: 'https://images.pexels.com/photos/5439427/pexels-photo-5439427.jpeg?auto=compress&cs=tinysrgb&w=800',
-        link: 'https://github.com/Ishit02422'
+        link: 'https://github.com/Ishit02422/ambulance-service-management'
     },
     {
         title: 'Community Management System',
@@ -32,13 +33,12 @@ const staticProjects = [
         fullDescription: 'Built a portal to help neighborhoods coordinate events, track complaints, and manage shared resources. Includes dynamic notice boards and a resident directory.',
         tech: ['PHP', 'MySQL', 'HTML', 'CSS', 'JavaScript'],
         image: 'https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=1000&q=80',
-        link: 'https://github.com/Ishit02422'
+        link: 'https://github.com/TRUMPiler/Community-management-system'
     }
 ];
 
-const Projects = () => {
-    const [selectedProject, setSelectedProject] = useState(null);
 
+const Projects = () => {
     return (
         <section id="projects" className="projects section">
             <div className="container">
@@ -53,12 +53,12 @@ const Projects = () => {
                             key={index}
                             className="project-card reveal"
                             style={{ transitionDelay: `${index * 0.1}s` }}
-                            onClick={() => setSelectedProject(project)}
+                            onClick={() => window.open(project.link, '_blank', 'noopener,noreferrer')}
                         >
                             <div className="project-image">
                                 <img src={project.image} alt={project.title} />
                                 <div className="project-overlay">
-                                    <span className="btn-details">Full Preview →</span>
+                                    <span className="btn-details">View Repository ↗</span>
                                 </div>
                             </div>
                             <div className="project-info">
@@ -74,40 +74,6 @@ const Projects = () => {
                     ))}
                 </div>
             </div>
-
-            {/* Premium Unified Modal */}
-            {selectedProject && (
-                <div className="modal-overlay" onClick={() => setSelectedProject(null)}>
-                    <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-                        <button className="modal-close" onClick={() => setSelectedProject(null)}>✕</button>
-                        <div className="modal-image-wrap">
-                            <img src={selectedProject.image} alt={selectedProject.title} />
-                            <div className="modal-image-overlay"></div>
-                        </div>
-                        <div className="modal-body">
-                            <h2>{selectedProject.title}</h2>
-                            <p className="modal-description">{selectedProject.fullDescription}</p>
-
-                            <div className="modal-tech">
-                                {selectedProject.tech.map((t, i) => (
-                                    <span key={i} className="tech-pill">{t}</span>
-                                ))}
-                            </div>
-
-                            <div className="modal-actions">
-                                <a
-                                    href={selectedProject.link}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="btn-primary"
-                                >
-                                    View Repository →
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            )}
         </section>
     );
 };

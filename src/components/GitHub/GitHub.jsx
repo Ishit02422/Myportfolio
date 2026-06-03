@@ -1,7 +1,23 @@
 import React, { useEffect, useState } from 'react';
 import './GitHub.css';
+import summarizerImg from '../../assets/summarizer.png';
+
+const FALLBACK_IMAGES = [
+    'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&q=80', // code editor
+    'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&q=80', // laptop screen
+    'https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=600&q=80', // coding
+    'https://images.unsplash.com/photo-1587620962725-abab7fe55159?w=600&q=80', // coding desk
+    'https://images.unsplash.com/photo-1605379399642-870262d3d051?w=600&q=80', // developers workspace
+    'https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=600&q=80'  // tech layout
+];
+
+const getFallbackImage = (repoId) => {
+    const index = repoId ? (Number(repoId) % FALLBACK_IMAGES.length) : 0;
+    return FALLBACK_IMAGES[index];
+};
 
 const REPO_LIST = [
+    'Ishit02422/SmartNoter-AI-based-Text-audio-video-summarazation-with-automated-quiz-genration',
     'Ishit02422/AI-Based-resume-screening-system',
     'Ishit02422/ambulance-service-management',
     'Ishit02422/full-stack-p1',
@@ -15,6 +31,13 @@ const REPO_LIST = [
 
 // Mapping descriptions, images, tech, and modal info by repository name (case-insensitive)
 const REPO_DATA = {
+    'smartnoter-ai-based-text-audio-video-summarazation-with-automated-quiz-genration': {
+        title: 'SmartNoter AI Summarizer & Quiz Generator',
+        desc: 'Advanced AI platform for text, audio, and video summarization and automated quiz generation.',
+        fullDesc: 'A multimodal AI-powered application that accepts documents, audio files, and YouTube video URLs. It transcribes audio using Whisper, summarizes the content using Gemini, and generates interactive quizzes to test the user\'s understanding.',
+        img: summarizerImg,
+        tech: ['React', 'Node.js', 'Gemini API', 'Whisper', 'MongoDB']
+    },
     'ai-based-resume-screening-system': {
         title: 'AI Based Resume Screening System',
         desc: 'A comprehensive AI-powered system that automates the resume screening process using NLP.',
@@ -54,7 +77,7 @@ const REPO_DATA = {
         title: 'Secure API Implementation',
         desc: 'Full-stack practical implementation focusing on secure API development.',
         fullDesc: 'Focuses on the backend architecture of a full-stack application. Implements JWT-based authentication, password hashing, and secure RESTful endpoints to ensure data integrity and user privacy in a scalable environment.',
-        img: 'https://images.pexels.com/photos/1181244/pexels-photo-1181244.jpeg?auto=compress&cs=tinysrgb&w=600',
+        img: 'https://images.pexels.com/photos/3861972/pexels-photo-3861972.jpeg?auto=compress&cs=tinysrgb&w=600',
         tech: ['Node.js', 'Express', 'JWT', 'SQL']
     },
     'fullstackpractical3': {
@@ -77,6 +100,13 @@ const REPO_DATA = {
         fullDesc: 'Built a local community management portal to help neighborhoods coordinate events, track complaints, and manage shared resources. Includes a notice board, event calendar, resident directory, and admin panel for community leaders.',
         img: 'https://images.pexels.com/photos/5439427/pexels-photo-5439427.jpeg?auto=compress&cs=tinysrgb&w=600',
         tech: ['PHP', 'MySQL', 'JavaScript', 'HTML/CSS']
+    },
+    'myportfolio': {
+        title: 'Personal Portfolio Website',
+        desc: 'A premium, modern, and interactive portfolio website showcasing projects and skills.',
+        fullDesc: 'A personal developer portfolio built with React and Vite. It features a fully responsive design, custom CSS animations, GitHub API integration, dynamic project display, and elegant modern styling.',
+        img: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=1000&q=80',
+        tech: ['React', 'Vite', 'HTML5', 'CSS3', 'JavaScript']
     }
 };
 
@@ -138,7 +168,7 @@ const GitHub = () => {
                                 >
                                     <div className="github-card-img">
                                         <img
-                                            src={repoInfo.img || 'https://images.pexels.com/photos/1181244/pexels-photo-1181244.jpeg?auto=compress&cs=tinysrgb&w=600'}
+                                            src={repoInfo.img || getFallbackImage(repo.id)}
                                             alt={displayTitle}
                                         />
                                         <div className="github-card-overlay">
@@ -184,7 +214,7 @@ const GitHub = () => {
                     <div className="modal-content" onClick={(e) => e.stopPropagation()}>
                         <button className="modal-close" onClick={() => setSelectedRepo(null)}>✕</button>
                         <img
-                            src={selectedRepo.img || 'https://images.pexels.com/photos/1181244/pexels-photo-1181244.jpeg?auto=compress&cs=tinysrgb&w=600'}
+                            src={selectedRepo.img || getFallbackImage(selectedRepo.id)}
                             alt={selectedRepo.title || selectedRepo.name}
                             className="modal-image"
                         />

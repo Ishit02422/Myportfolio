@@ -20,8 +20,8 @@ const Hero = ({ onContactClick }) => {
                     I build <span>software</span> for the future.
                 </h2>
                 <p className="hero-description reveal" style={{ transitionDelay: '0.3s' }}>
-                    I'm a computer science student specialized in building exceptional
-                    digital experiences. Currently, I'm focused on Full-Stack engineering
+                    I'm an M.Sc. IT student specialized in building exceptional
+                    digital experiences. Currently, I'm focused on Full-Stack Development
                     and integrated AI solutions.
                 </p>
 
