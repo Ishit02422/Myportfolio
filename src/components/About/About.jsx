@@ -1,6 +1,7 @@
 import React from 'react';
 import './About.css';
 import profileImg from '../../assets/profile-ishita.jp.jpeg';
+import { Award } from 'lucide-react';
 
 const About = () => {
   return (
@@ -22,10 +23,36 @@ const About = () => {
             I specialize in building robust full-stack web applications and integrated AI/ML systems. With a solid foundation in programming, databases, and software design patterns, I enjoy translating complex real-world requirements into clean, scalable, and user-centric digital solutions.
           </p>
           <p className="reveal" style={{ transitionDelay: '0.15s' }}>
-            Beyond academic projects, I am a certified <strong>Oracle Database Administrator (11g/12c)</strong>, certified in Data Analysis with Python, and an active competitive coder at Google Developer Student Clubs (GDSC).
+            Beyond academic projects, I am actively honing my skills through competitive coding and technical certifications.
           </p>
 
-          <div className="about-stats reveal" style={{ transitionDelay: '0.2s' }}>
+          <div className="about-certifications reveal" style={{ transitionDelay: '0.2s' }}>
+            <h3>Certifications & Achievements</h3>
+            <ul className="cert-list">
+              <li className="cert-item">
+                <Award size={16} className="cert-icon" />
+                <span>Udemy Oracle Database Administrator (11g/12c)</span>
+              </li>
+              <li className="cert-item">
+                <Award size={16} className="cert-icon" />
+                <span>FreeCodeCamp Data Analysis with Python</span>
+              </li>
+              <li className="cert-item">
+                <Award size={16} className="cert-icon" />
+                <span>Google Developer Student Clubs (GDSC) Competitive Coding</span>
+              </li>
+              <li className="cert-item">
+                <Award size={16} className="cert-icon" />
+                <span>Knowledge Consortium of Gujarat (KCG) Life Skills Certification</span>
+              </li>
+              <li className="cert-item">
+                <Award size={16} className="cert-icon" />
+                <span>National Creativity Aptitude Test 2023 Qualifier</span>
+              </li>
+            </ul>
+          </div>
+
+          <div className="about-stats reveal" style={{ transitionDelay: '0.25s' }}>
             <div className="stat-card">
               <h3>M.Sc. IT</h3>
               <p>Education</p>

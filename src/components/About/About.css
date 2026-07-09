@@ -147,6 +147,60 @@
   transition-delay: 0.3s;
 }
 
+/* Certifications Styling */
+.about-certifications {
+  margin-top: 1rem;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  padding: 1.2rem;
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.15);
+}
+
+.about-certifications h3 {
+  font-size: 1.15rem;
+  color: var(--foreground);
+  margin-bottom: 0.8rem;
+  font-family: var(--font-heading);
+  letter-spacing: -0.01em;
+}
+
+.cert-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.cert-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+  color: var(--secondary);
+  line-height: 1.4;
+  transition: transform 0.3s ease;
+}
+
+.cert-item:hover {
+  transform: translateX(5px);
+  color: var(--foreground);
+}
+
+.cert-icon {
+  color: var(--primary);
+  flex-shrink: 0;
+  animation: pulse 2s infinite alternate;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.1); opacity: 1; }
+}
+
 @media (max-width: 992px) {
   .grid-2 {
     gap: 3rem;
