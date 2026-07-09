@@ -27,7 +27,8 @@ const staticProjects = [
         fullDescription: 'Developed a real-time platform that allows users to request ambulances and track locations. Includes driver/admin dashboards, live status updates, and emergency contact integration.',
         tech: ['JavaScript', 'React', 'Express', 'MongoDB', 'Google Maps API'],
         image: 'https://images.pexels.com/photos/7585025/pexels-photo-7585025.jpeg?auto=compress&cs=tinysrgb&w=800',
-        github: 'https://github.com/Ishit02422/Ambulance-service-management-ASMS-'
+        github: 'https://github.com/Ishit02422/Ambulance-service-management-ASMS-',
+        live: 'https://ambulance-frontend-ivtb.onrender.com'
     },
     {
         title: 'Community Management System',
