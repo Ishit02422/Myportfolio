@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import './About.css';
 import profileImg from '../../assets/profile-ishita.jp.jpeg';
 import { Award } from 'lucide-react';
@@ -55,7 +56,7 @@ const About = () => {
             <h3>Certifications & Achievements</h3>
             <ul className="cert-list">
               {certs.map((cert, index) => (
-                <li key={index} className="cert-item" onClick={() => setSelectedCert(cert)}>
+                <li key={index} className="cert-item" onClick={() => { console.log('Clicked cert:', cert); setSelectedCert(cert); }}>
                   <Award size={16} className="cert-icon" />
                   <span>{cert.title}</span>
                 </li>
@@ -80,16 +81,25 @@ const About = () => {
         </div>
       </div>
 
-      {selectedCert && (
-        <div className="cert-modal-overlay" onClick={() => setSelectedCert(null)}>
-          <div className="cert-modal-content" onClick={(e) => e.stopPropagation()}>
-            <button className="cert-modal-close" onClick={() => setSelectedCert(null)}>&times;</button>
-            <h3 className="cert-modal-title">{selectedCert.title}</h3>
-            <div className="cert-modal-img-wrapper">
-              <img src={selectedCert.img} alt={selectedCert.title} />
+      {selectedCert && createPortal(
+        <div className="modal-overlay" onClick={() => setSelectedCert(null)}>
+          <div className="modal-content" style={{ maxWidth: '650px', background: '#020617' }} onClick={(e) => e.stopPropagation()}>
+            <button className="modal-close" onClick={() => setSelectedCert(null)}>✕</button>
+            <div className="modal-body" style={{ padding: '2rem 2.5rem', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+              <h2 style={{ fontSize: '1.4rem', marginBottom: '1.5rem', textAlign: 'center', color: 'var(--foreground)' }}>
+                {selectedCert.title}
+              </h2>
+              <div style={{ width: '100%', borderRadius: '16px', overflow: 'hidden', border: '1px solid var(--glass-border)', background: 'rgba(255,255,255,0.02)' }}>
+                <img 
+                  src={selectedCert.img} 
+                  alt={selectedCert.title} 
+                  style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'contain', maxHeight: '65vh' }} 
+                />
+              </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </section>
   );
