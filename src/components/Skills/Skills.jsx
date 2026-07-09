@@ -5,18 +5,23 @@ const Skills = () => {
   const skills = [
     {
       category: 'Frontend',
-      items: ['React', 'Next.js', 'JavaScript'],
+      items: ['HTML', 'CSS', 'Bootstrap', 'JavaScript', 'React'],
       image: 'https://images.pexels.com/photos/1779487/pexels-photo-1779487.jpeg?auto=compress&cs=tinysrgb&w=600'
     },
     {
       category: 'Backend',
-      items: ['Node.js', 'Express', 'MongoDB', 'Firebase'],
+      items: ['Java', 'Node.js', 'Express.js', 'MongoDB'],
       image: 'https://images.pexels.com/photos/1181263/pexels-photo-1181263.jpeg?auto=compress&cs=tinysrgb&w=600'
     },
     {
-      category: 'Tools',
-      items: ['Git', 'Vite', 'Postman'],
+      category: 'Cloud & Tools',
+      items: ['GitHub', 'Render', 'Git', 'Vite', 'Postman'],
       image: 'https://images.pexels.com/photos/3861964/pexels-photo-3861964.jpeg?auto=compress&cs=tinysrgb&w=600'
+    },
+    {
+      category: 'Others',
+      items: ['System Design', 'REST APIs', 'Web Services', 'Algorithms', 'Data Structures', 'AI/ML', 'Arduino'],
+      image: 'https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=600'
     }
   ];
 
