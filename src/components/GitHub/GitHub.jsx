@@ -19,7 +19,7 @@ const getFallbackImage = (repoId) => {
 const REPO_LIST = [
     'Ishit02422/SmartNoter-AI-based-Text-audio-video-summarazation-with-automated-quiz-genration',
     'Ishit02422/AI-Based-resume-screening-system',
-    'Ishit02422/ambulance-service-management',
+    'Ishit02422/Ambulance-service-management-ASMS',
     'Ishit02422/full-stack-p1',
     'Ishit02422/iosproject',
     'Ishit02422/fspractical2',
@@ -45,7 +45,7 @@ const REPO_DATA = {
         img: 'https://images.pexels.com/photos/5989933/pexels-photo-5989933.jpeg?auto=compress&cs=tinysrgb&w=600',
         tech: ['React', 'Python', 'AI/ML', 'NLP']
     },
-    'ambulance-service-management': {
+    'ambulance-service-management-asms': {
         title: 'Ambulance Service Management System',
         desc: 'Real-time emergency ambulance management platform with driver and admin dashboards.',
         fullDesc: 'Developed a real-time emergency ambulance management platform that allows users to request ambulances, track their location, and manage hospital logistics. The system includes driver and admin dashboards, live status updates, and an emergency contact system.',

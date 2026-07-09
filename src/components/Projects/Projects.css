@@ -105,10 +105,11 @@
 .project-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to bottom, transparent, rgba(15, 23, 42, 0.9));
+    background: linear-gradient(to bottom, transparent, rgba(15, 23, 42, 0.95));
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 0.8rem;
     opacity: 0;
     transition: all 0.4s ease;
 }
@@ -120,12 +121,33 @@
 .btn-details {
     background: var(--primary);
     color: white;
-    padding: 0.8rem 1.5rem;
+    padding: 0.8rem 1.2rem;
     border-radius: 50px;
     font-weight: 600;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     transform: translateY(20px);
     transition: all 0.4s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.btn-details:hover {
+    transform: scale(1.05) translateY(-2px);
+    box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+}
+
+.btn-details.secondary {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--foreground);
+}
+
+.btn-details.secondary:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1);
 }
 
 .project-card:hover .btn-details {

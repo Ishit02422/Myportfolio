@@ -9,7 +9,8 @@ const staticProjects = [
         fullDescription: 'Developed a comprehensive multimodal AI platform that processes diverse content formats including text documents, audio recordings, and YouTube videos. Using Gemini LLM pipelines, it extracts key insights, generates structured summaries, and automatically creates interactive quiz questions to assess and reinforce comprehension.',
         tech: ['React', 'Node.js', 'Express', 'Python', 'Gemini API', 'Whisper API', 'MongoDB'],
         image: summarizerImg,
-        link: 'https://github.com/Ishit02422/SmartNoter-AI-based-Text-audio-video-summarazation-with-automated-quiz-genration'
+        github: 'https://github.com/Ishit02422/SmartNoter-AI-based-Text-audio-video-summarazation-with-automated-quiz-genration',
+        live: 'https://smartnoter-frontend.onrender.com'
     },
     {
         title: 'AI Based Resume Screening System',
@@ -17,7 +18,8 @@ const staticProjects = [
         fullDescription: 'A comprehensive AI-powered system that automates the resume screening process. It uses Natural Language Processing (NLP) to extract key skills and rank candidates against job descriptions in real-time.',
         tech: ['React', 'Python', 'AI/ML', 'Node.js', 'MongoDB'],
         image: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=1000&q=80',
-        link: 'https://github.com/Ishit02422/AI-Based-resume-screening-system'
+        github: 'https://github.com/Ishit02422/AI-Based-resume-screening-system',
+        live: 'https://ai-based-resume-screening-system-2.onrender.com'
     },
     {
         title: 'Ambulance Service Management System',
@@ -25,7 +27,7 @@ const staticProjects = [
         fullDescription: 'Developed a real-time platform that allows users to request ambulances and track locations. Includes driver/admin dashboards, live status updates, and emergency contact integration.',
         tech: ['JavaScript', 'React', 'Express', 'MongoDB', 'Google Maps API'],
         image: 'https://images.pexels.com/photos/7585025/pexels-photo-7585025.jpeg?auto=compress&cs=tinysrgb&w=800',
-        link: 'https://github.com/Ishit02422/ambulance-service-management'
+        github: 'https://github.com/Ishit02422/Ambulance-service-management-ASMS'
     },
     {
         title: 'Community Management System',
@@ -33,7 +35,7 @@ const staticProjects = [
         fullDescription: 'Built a portal to help neighborhoods coordinate events, track complaints, and manage shared resources. Includes dynamic notice boards and a resident directory.',
         tech: ['PHP', 'MySQL', 'HTML', 'CSS', 'JavaScript'],
         image: 'https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=1000&q=80',
-        link: 'https://github.com/TRUMPiler/Community-management-system'
+        github: 'https://github.com/TRUMPiler/Community-management-system'
     }
 ];
 
@@ -48,30 +50,61 @@ const Projects = () => {
                 </div>
 
                 <div className="projects-grid">
-                    {staticProjects.map((project, index) => (
-                        <div
-                            key={index}
-                            className="project-card reveal"
-                            style={{ transitionDelay: `${index * 0.1}s` }}
-                            onClick={() => window.open(project.link, '_blank', 'noopener,noreferrer')}
-                        >
-                            <div className="project-image">
-                                <img src={project.image} alt={project.title} />
-                                <div className="project-overlay">
-                                    <span className="btn-details">View Repository ↗</span>
+                    {staticProjects.map((project, index) => {
+                        const primaryLink = project.live || project.github;
+                        return (
+                            <div
+                                key={index}
+                                className="project-card reveal"
+                                style={{ transitionDelay: `${index * 0.1}s` }}
+                                onClick={() => window.open(primaryLink, '_blank', 'noopener,noreferrer')}
+                            >
+                                <div className="project-image">
+                                    <img src={project.image} alt={project.title} />
+                                    <div className="project-overlay" onClick={(e) => e.stopPropagation()}>
+                                        {project.live ? (
+                                            <>
+                                                <a
+                                                    href={project.live}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="btn-details live-btn"
+                                                >
+                                                    Live Demo ↗
+                                                </a>
+                                                <a
+                                                    href={project.github}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="btn-details github-btn secondary"
+                                                >
+                                                    GitHub ↗
+                                                </a>
+                                            </>
+                                        ) : (
+                                            <a
+                                                href={project.github}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="btn-details github-btn"
+                                            >
+                                                View Code ↗
+                                            </a>
+                                        )}
+                                    </div>
+                                </div>
+                                <div className="project-info">
+                                    <h3>{project.title}</h3>
+                                    <p>{project.description}</p>
+                                    <div className="project-tech">
+                                        {project.tech.map((t, i) => (
+                                            <span key={i}>{t}</span>
+                                        ))}
+                                    </div>
                                 </div>
                             </div>
-                            <div className="project-info">
-                                <h3>{project.title}</h3>
-                                <p>{project.description}</p>
-                                <div className="project-tech">
-                                    {project.tech.map((t, i) => (
-                                        <span key={i}>{t}</span>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
-                    ))}
+                        );
+                    })}
                 </div>
             </div>
         </section>
