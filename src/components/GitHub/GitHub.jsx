@@ -46,7 +46,7 @@ const REPO_DATA = {
         tech: ['React', 'Python', 'AI/ML', 'NLP']
     },
     'ambulance-service-management-asms-': {
-        title: 'Ambulance Service Management System',
+        title: 'Ambulance-service-management-ASMS-',
         desc: 'Real-time emergency ambulance management platform with driver and admin dashboards.',
         fullDesc: 'Developed a real-time emergency ambulance management platform that allows users to request ambulances, track their location, and manage hospital logistics. The system includes driver and admin dashboards, live status updates, and an emergency contact system.',
         img: 'https://images.pexels.com/photos/7585025/pexels-photo-7585025.jpeg?auto=compress&cs=tinysrgb&w=600',

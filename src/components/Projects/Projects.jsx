@@ -22,7 +22,7 @@ const staticProjects = [
         live: 'https://ai-based-resume-screening-system-2.onrender.com'
     },
     {
-        title: 'Ambulance Service Management System',
+        title: 'Ambulance-service-management-ASMS-',
         description: 'A comprehensive platform for managing emergency requests and hospital logistics.',
         fullDescription: 'Developed a real-time platform that allows users to request ambulances and track locations. Includes driver/admin dashboards, live status updates, and emergency contact integration.',
         tech: ['JavaScript', 'React', 'Express', 'MongoDB', 'Google Maps API'],
