@@ -1,9 +1,34 @@
-import React from 'react';
+import React, { useState } from 'react';
 import './About.css';
 import profileImg from '../../assets/profile-ishita.jp.jpeg';
 import { Award } from 'lucide-react';
 
 const About = () => {
+  const [selectedCert, setSelectedCert] = useState(null);
+
+  const certs = [
+    {
+      title: 'Udemy Oracle Database Administrator (11g/12c)',
+      img: '/cert_oracle.png'
+    },
+    {
+      title: 'FreeCodeCamp Data Analysis with Python',
+      img: '/cert_python.png'
+    },
+    {
+      title: 'Google Developer Student Clubs (GDSC) Competitive Coding',
+      img: '/cert_gdsc.png'
+    },
+    {
+      title: 'Knowledge Consortium of Gujarat (KCG) Life Skills Certification',
+      img: '/cert_kcg.jpg'
+    },
+    {
+      title: 'National Creativity Aptitude Test 2023 Qualifier',
+      img: '/cert_ncat.png'
+    }
+  ];
+
   return (
     <section id="about" className="about section">
       <div className="container grid-2">
@@ -29,26 +54,12 @@ const About = () => {
           <div className="about-certifications reveal" style={{ transitionDelay: '0.2s' }}>
             <h3>Certifications & Achievements</h3>
             <ul className="cert-list">
-              <li className="cert-item">
-                <Award size={16} className="cert-icon" />
-                <span>Udemy Oracle Database Administrator (11g/12c)</span>
-              </li>
-              <li className="cert-item">
-                <Award size={16} className="cert-icon" />
-                <span>FreeCodeCamp Data Analysis with Python</span>
-              </li>
-              <li className="cert-item">
-                <Award size={16} className="cert-icon" />
-                <span>Google Developer Student Clubs (GDSC) Competitive Coding</span>
-              </li>
-              <li className="cert-item">
-                <Award size={16} className="cert-icon" />
-                <span>Knowledge Consortium of Gujarat (KCG) Life Skills Certification</span>
-              </li>
-              <li className="cert-item">
-                <Award size={16} className="cert-icon" />
-                <span>National Creativity Aptitude Test 2023 Qualifier</span>
-              </li>
+              {certs.map((cert, index) => (
+                <li key={index} className="cert-item" onClick={() => setSelectedCert(cert)}>
+                  <Award size={16} className="cert-icon" />
+                  <span>{cert.title}</span>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -68,6 +79,18 @@ const About = () => {
           </div>
         </div>
       </div>
+
+      {selectedCert && (
+        <div className="cert-modal-overlay" onClick={() => setSelectedCert(null)}>
+          <div className="cert-modal-content" onClick={(e) => e.stopPropagation()}>
+            <button className="cert-modal-close" onClick={() => setSelectedCert(null)}>&times;</button>
+            <h3 className="cert-modal-title">{selectedCert.title}</h3>
+            <div className="cert-modal-img-wrapper">
+              <img src={selectedCert.img} alt={selectedCert.title} />
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };
