@@ -27,7 +27,7 @@ const Hero = ({ onContactClick }) => {
 
                 <div className="hero-btns reveal" style={{ transitionDelay: '0.4s' }}>
                     <a href="#projects" className="btn-primary">View Projects</a>
-                    <a href="/ishita022%20resume2026%20final1.pdf" download="Ishita_Resume.pdf" className="btn-glass">
+                    <a href="/Ishita_Resume.pdf" download="Ishita_Resume.pdf" className="btn-glass">
                         Download CV
                     </a>
                 </div>
