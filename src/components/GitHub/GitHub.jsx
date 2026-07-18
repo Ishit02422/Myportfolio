@@ -25,8 +25,7 @@ const REPO_LIST = [
     'Ishit02422/fspractical2',
     'Ishit02422/fspractical4',
     'Ishit02422/fullstackpractical3',
-    'Ishit02422/c-firstsem',
-    'TRUMPiler/Community-management-system'
+    'Ishit02422/c-firstsem'
 ];
 
 // Mapping descriptions, images, tech, and modal info by repository name (case-insensitive)
@@ -94,19 +93,21 @@ const REPO_DATA = {
         img: 'https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg?auto=compress&cs=tinysrgb&w=600',
         tech: ['C Programming', 'Algorithms', 'Data Structures']
     },
-    'community-management-system': {
-        title: 'Community Management System',
-        desc: 'A comprehensive system for managing local community interactions and resources.',
-        fullDesc: 'Built a local community management portal to help neighborhoods coordinate events, track complaints, and manage shared resources. Includes a notice board, event calendar, resident directory, and admin panel for community leaders.',
-        img: 'https://images.pexels.com/photos/5439427/pexels-photo-5439427.jpeg?auto=compress&cs=tinysrgb&w=600',
-        tech: ['PHP', 'MySQL', 'JavaScript', 'HTML/CSS']
-    },
+
     'myportfolio': {
         title: 'Personal Portfolio Website',
         desc: 'A premium, modern, and interactive portfolio website showcasing projects and skills.',
         fullDesc: 'A personal developer portfolio built with React and Vite. It features a fully responsive design, custom CSS animations, GitHub API integration, dynamic project display, and elegant modern styling.',
         img: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=1000&q=80',
         tech: ['React', 'Vite', 'HTML5', 'CSS3', 'JavaScript']
+    },
+    'uma-foundation': {
+        title: 'Uma Foundation',
+        desc: 'A modern web platform built to support and manage foundation activities and community outreach.',
+        fullDesc: 'Developed a full-featured web platform for Uma Foundation to streamline their organizational operations. The platform enables efficient management of foundation activities, member coordination, and community outreach programs with a clean and responsive interface.',
+        img: 'https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=1000&q=80',
+        tech: ['JavaScript', 'React', 'Node.js', 'HTML', 'CSS'],
+        live: 'https://uma-foundation.onrender.com'
     }
 };
 
@@ -122,12 +123,7 @@ const GitHub = () => {
                 const userRes = await fetch(`https://api.github.com/users/Ishit02422/repos?per_page=100&sort=updated`);
                 const userRepos = await userRes.json();
 
-                // Explicitly fetch the specific multi-org/group repo
-                const extraRes = await fetch(`https://api.github.com/repos/TRUMPiler/Community-management-system`);
-                const extraRepo = await extraRes.json();
-
                 let allRepos = Array.isArray(userRepos) ? userRepos : [];
-                if (extraRepo.id) allRepos.push(extraRepo);
 
                 // Sort by stars and updates for a professional look
                 allRepos.sort((a, b) => (b.stargazers_count + b.forks_count) - (a.stargazers_count + a.forks_count));
@@ -185,10 +181,6 @@ const GitHub = () => {
                                             ))}
                                         </div>
 
-                                        <div className="github-meta">
-                                            <span>⭐ {repo.stargazers_count}</span>
-                                            <span>🍴 {repo.forks_count}</span>
-                                        </div>
                                     </div>
                                 </div>
                             );
@@ -225,10 +217,6 @@ const GitHub = () => {
                                 {(selectedRepo.tech || [selectedRepo.language || 'Code']).map((t, i) => (
                                     <span key={i}>{t}</span>
                                 ))}
-                            </div>
-                            <div className="github-meta modal-meta">
-                                <span>⭐ {selectedRepo.stargazers_count} Stars</span>
-                                <span>🍴 {selectedRepo.forks_count} Forks</span>
                             </div>
                             <a
                                 href={selectedRepo.html_url}

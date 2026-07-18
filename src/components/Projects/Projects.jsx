@@ -31,13 +31,15 @@ const staticProjects = [
         live: 'https://ambulance-frontend-ivtb.onrender.com'
     },
     {
-        title: 'Community Management System',
-        description: 'A platform designed for efficient local community coordination and management.',
-        fullDescription: 'Built a portal to help neighborhoods coordinate events, track complaints, and manage shared resources. Includes dynamic notice boards and a resident directory.',
-        tech: ['PHP', 'MySQL', 'HTML', 'CSS', 'JavaScript'],
-        image: 'https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=1000&q=80',
-        github: 'https://github.com/TRUMPiler/Community-management-system'
-    }
+        title: 'Uma Foundation',
+        description: 'A modern web platform built to support and manage foundation activities and community outreach.',
+        fullDescription: 'Developed a full-featured web platform for Uma Foundation to streamline their organizational operations. The platform enables efficient management of foundation activities, member coordination, and community outreach programs with a clean and responsive interface.',
+        tech: ['JavaScript', 'React', 'Node.js', 'HTML', 'CSS'],
+        image: 'https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=1000&q=80',
+        github: 'https://github.com/Ishit02422/UMA-FOUNDATION',
+        live: 'https://uma-foundation.onrender.com'
+    },
+
 ];
 
 
