@@ -2,7 +2,7 @@ services:
   - type: web
     name: my-portfolio
     runtime: static
-    buildCommand: npm install --include=dev; npx vite build
+    buildCommand: npm install --include=dev; npm run build
     staticPublishPath: ./dist
     pullRequestPreviewsEnabled: false
     routes:
