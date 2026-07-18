@@ -35,7 +35,7 @@ const staticProjects = [
         description: 'A modern web platform built to support and manage foundation activities and community outreach.',
         fullDescription: 'Developed a full-featured web platform for Uma Foundation to streamline their organizational operations. The platform enables efficient management of foundation activities, member coordination, and community outreach programs with a clean and responsive interface.',
         tech: ['JavaScript', 'React', 'Node.js', 'HTML', 'CSS'],
-        image: 'https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=1000&q=80',
+        image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1000&q=80',
         github: 'https://github.com/Ishit02422/UMA-FOUNDATION',
         live: 'https://uma-foundation.onrender.com'
     },
